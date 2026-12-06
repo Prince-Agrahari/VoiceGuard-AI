@@ -1,0 +1,13 @@
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg[binary]==3.3.9
+psycopg-binary==3.3.9
+pydantic==2.14.4
+pydantic-settings==2.16.4
+celery==5.7.0
+redis==8.2.0
+pytest==9.2.0
+httpx==0.29.0
+httpx2==2.18.0

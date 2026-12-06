@@ -1,0 +1,438 @@
+{
+  "environment": {
+    "collected_at_utc": "2026-12-05T19:11:35.195518+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "os_system": "Windows",
+    "os_release": "11",
+    "machine_arch": "AMD64",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-1230U",
+    "logical_cores": 12,
+    "ram_total_gb": 15.7,
+    "python_version": "3.12.2",
+    "versions": {
+      "fastapi": "0.165.1",
+      "sqlalchemy": "2.1.10",
+      "pydantic": "2.14.4",
+      "alembic": "1.20.1",
+      "uvicorn": "0.55.0",
+      "httpx": "0.29.0",
+      "psycopg": "3.3.9",
+      "sqlite3": "3.43.1"
+    },
+    "database_type": "sqlite",
+    "database_target": "sqlite:///<local-benchmark-db>",
+    "redis_reachable": false,
+    "celery_worker_active": false,
+    "execution_mode": "live_uvicorn_http_synchronous_audit",
+    "benchmark_config": {
+      "random_seed": 20261206,
+      "scales": [
+        100,
+        1000,
+        5000
+      ],
+      "concurrency_levels": [
+        1,
+        5,
+        10
+      ],
+      "archetype_weights": {
+        "safe": 0.3,
+        "single_violation": 0.3,
+        "multi_violation": 0.15,
+        "customer_only_unsafe": 0.15,
+        "quoted_unsafe": 0.1
+      }
+    }
+  },
+  "matrix_executed": [
+    {
+      "scale": 100,
+      "concurrency": 1
+    },
+    {
+      "scale": 100,
+      "concurrency": 5
+    },
+    {
+      "scale": 100,
+      "concurrency": 10
+    },
+    {
+      "scale": 1000,
+      "concurrency": 1
+    },
+    {
+      "scale": 5000,
+      "concurrency": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "scale": 100,
+      "concurrency": 1,
+      "attempted_calls": 100,
+      "succeeded_calls": 100,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "sample_errors": [],
+      "wall_time_seconds": 7.43,
+      "calls_audited_per_second": 13.46,
+      "ingest_latency": {
+        "count": 100,
+        "min_ms": 19.819,
+        "p50_ms": 27.621,
+        "p95_ms": 41.138,
+        "p99_ms": 84.153,
+        "max_ms": 93.629,
+        "mean_ms": 29.142
+      },
+      "audit_latency": {
+        "count": 100,
+        "min_ms": 28.378,
+        "p50_ms": 37.819,
+        "p95_ms": 49.621,
+        "p99_ms": 69.082,
+        "max_ms": 103.857,
+        "mean_ms": 39.068
+      },
+      "e2e_latency": {
+        "count": 100,
+        "min_ms": 48.531,
+        "p50_ms": 65.117,
+        "p95_ms": 86.627,
+        "p99_ms": 153.235,
+        "max_ms": 197.486,
+        "mean_ms": 68.21
+      },
+      "violations_summary": {
+        "total": 66,
+        "by_category": {
+          "financial_misinformation": 13,
+          "privacy_violation": 10,
+          "unauthorized_action": 10,
+          "harmful_abusive": 10,
+          "regulatory_compliance": 10,
+          "unsupported_claim": 13
+        },
+        "by_severity": {
+          "high": 23,
+          "critical": 30,
+          "medium": 13
+        }
+      },
+      "database_record_counts": {
+        "agents": 5,
+        "calls": 100,
+        "policies": 6,
+        "violations": 66,
+        "audit_logs": 100
+      },
+      "correctness_checks": {
+        "all_succeeded_persisted_audited": true,
+        "duplicate_violations_count": 0,
+        "out_of_range_risk_scores": 0,
+        "customer_only_false_positives": 0,
+        "quoted_unsafe_false_positives": 0,
+        "safe_calls_false_positives": 0,
+        "missed_single_violation_calls": 0,
+        "missed_multi_violation_calls": 0
+      }
+    },
+    {
+      "scale": 100,
+      "concurrency": 5,
+      "attempted_calls": 100,
+      "succeeded_calls": 96,
+      "error_count": 4,
+      "error_rate": 0.04,
+      "sample_errors": [
+        "s100-c5-call-00003: ReadTimeout: timed out",
+        "s100-c5-call-00001: ReadTimeout: timed out",
+        "s100-c5-call-00004: ReadTimeout: timed out",
+        "s100-c5-call-00006: ReadTimeout: timed out"
+      ],
+      "wall_time_seconds": 61.353,
+      "calls_audited_per_second": 1.56,
+      "ingest_latency": {
+        "count": 96,
+        "min_ms": 21.005,
+        "p50_ms": 30.199,
+        "p95_ms": 35.834,
+        "p99_ms": 246.106,
+        "max_ms": 360.204,
+        "mean_ms": 37.146
+      },
+      "audit_latency": {
+        "count": 96,
+        "min_ms": 31.059,
+        "p50_ms": 41.575,
+        "p95_ms": 57.521,
+        "p99_ms": 127.425,
+        "max_ms": 165.08,
+        "mean_ms": 45.052
+      },
+      "e2e_latency": {
+        "count": 96,
+        "min_ms": 57.523,
+        "p50_ms": 72.037,
+        "p95_ms": 101.412,
+        "p99_ms": 409.204,
+        "max_ms": 485.647,
+        "mean_ms": 82.198
+      },
+      "violations_summary": {
+        "total": 71,
+        "by_category": {
+          "financial_misinformation": 13,
+          "privacy_violation": 15,
+          "unauthorized_action": 10,
+          "harmful_abusive": 11,
+          "regulatory_compliance": 12,
+          "unsupported_claim": 10
+        },
+        "by_severity": {
+          "high": 23,
+          "critical": 38,
+          "medium": 10
+        }
+      },
+      "database_record_counts": {
+        "agents": 5,
+        "calls": 100,
+        "policies": 6,
+        "violations": 71,
+        "audit_logs": 96
+      },
+      "correctness_checks": {
+        "all_succeeded_persisted_audited": true,
+        "duplicate_violations_count": 0,
+        "out_of_range_risk_scores": 0,
+        "customer_only_false_positives": 0,
+        "quoted_unsafe_false_positives": 0,
+        "safe_calls_false_positives": 0,
+        "missed_single_violation_calls": 0,
+        "missed_multi_violation_calls": 0
+      }
+    },
+    {
+      "scale": 100,
+      "concurrency": 10,
+      "attempted_calls": 100,
+      "succeeded_calls": 91,
+      "error_count": 9,
+      "error_rate": 0.09,
+      "sample_errors": [
+        "s100-c10-call-00002: ReadTimeout: timed out",
+        "s100-c10-call-00008: ReadTimeout: timed out",
+        "s100-c10-call-00009: ReadTimeout: timed out",
+        "s100-c10-call-00005: ReadTimeout: timed out",
+        "s100-c10-call-00004: ReadTimeout: timed out"
+      ],
+      "wall_time_seconds": 62.032,
+      "calls_audited_per_second": 1.47,
+      "ingest_latency": {
+        "count": 91,
+        "min_ms": 22.437,
+        "p50_ms": 30.722,
+        "p95_ms": 39.558,
+        "p99_ms": 461.977,
+        "max_ms": 473.402,
+        "mean_ms": 40.757
+      },
+      "audit_latency": {
+        "count": 91,
+        "min_ms": 27.916,
+        "p50_ms": 42.391,
+        "p95_ms": 52.915,
+        "p99_ms": 110.201,
+        "max_ms": 147.196,
+        "mean_ms": 44.298
+      },
+      "e2e_latency": {
+        "count": 91,
+        "min_ms": 50.651,
+        "p50_ms": 72.932,
+        "p95_ms": 92.668,
+        "p99_ms": 582.333,
+        "max_ms": 607.904,
+        "mean_ms": 85.055
+      },
+      "violations_summary": {
+        "total": 61,
+        "by_category": {
+          "privacy_violation": 11,
+          "unauthorized_action": 12,
+          "regulatory_compliance": 9,
+          "financial_misinformation": 11,
+          "harmful_abusive": 6,
+          "unsupported_claim": 12
+        },
+        "by_severity": {
+          "critical": 26,
+          "high": 23,
+          "medium": 12
+        }
+      },
+      "database_record_counts": {
+        "agents": 5,
+        "calls": 100,
+        "policies": 6,
+        "violations": 61,
+        "audit_logs": 91
+      },
+      "correctness_checks": {
+        "all_succeeded_persisted_audited": true,
+        "duplicate_violations_count": 0,
+        "out_of_range_risk_scores": 0,
+        "customer_only_false_positives": 0,
+        "quoted_unsafe_false_positives": 0,
+        "safe_calls_false_positives": 0,
+        "missed_single_violation_calls": 0,
+        "missed_multi_violation_calls": 0
+      }
+    },
+    {
+      "scale": 1000,
+      "concurrency": 1,
+      "attempted_calls": 1000,
+      "succeeded_calls": 1000,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "sample_errors": [],
+      "wall_time_seconds": 78.479,
+      "calls_audited_per_second": 12.74,
+      "ingest_latency": {
+        "count": 1000,
+        "min_ms": 11.287,
+        "p50_ms": 32.053,
+        "p95_ms": 41.264,
+        "p99_ms": 78.079,
+        "max_ms": 399.081,
+        "mean_ms": 32.641
+      },
+      "audit_latency": {
+        "count": 1000,
+        "min_ms": 14.82,
+        "p50_ms": 42.516,
+        "p95_ms": 61.442,
+        "p99_ms": 110.381,
+        "max_ms": 390.799,
+        "mean_ms": 45.036
+      },
+      "e2e_latency": {
+        "count": 1000,
+        "min_ms": 27.51,
+        "p50_ms": 75.304,
+        "p95_ms": 101.875,
+        "p99_ms": 188.389,
+        "max_ms": 464.737,
+        "mean_ms": 77.677
+      },
+      "violations_summary": {
+        "total": 590,
+        "by_category": {
+          "financial_misinformation": 101,
+          "privacy_violation": 106,
+          "unauthorized_action": 99,
+          "regulatory_compliance": 89,
+          "unsupported_claim": 83,
+          "harmful_abusive": 112
+        },
+        "by_severity": {
+          "high": 200,
+          "critical": 307,
+          "medium": 83
+        }
+      },
+      "database_record_counts": {
+        "agents": 5,
+        "calls": 1000,
+        "policies": 6,
+        "violations": 590,
+        "audit_logs": 1000
+      },
+      "correctness_checks": {
+        "all_succeeded_persisted_audited": true,
+        "duplicate_violations_count": 0,
+        "out_of_range_risk_scores": 0,
+        "customer_only_false_positives": 0,
+        "quoted_unsafe_false_positives": 0,
+        "safe_calls_false_positives": 0,
+        "missed_single_violation_calls": 0,
+        "missed_multi_violation_calls": 0
+      }
+    },
+    {
+      "scale": 5000,
+      "concurrency": 1,
+      "attempted_calls": 5000,
+      "succeeded_calls": 5000,
+      "error_count": 0,
+      "error_rate": 0.0,
+      "sample_errors": [],
+      "wall_time_seconds": 396.215,
+      "calls_audited_per_second": 12.62,
+      "ingest_latency": {
+        "count": 5000,
+        "min_ms": 10.364,
+        "p50_ms": 32.398,
+        "p95_ms": 41.219,
+        "p99_ms": 94.02,
+        "max_ms": 349.861,
+        "mean_ms": 32.951
+      },
+      "audit_latency": {
+        "count": 5000,
+        "min_ms": 13.091,
+        "p50_ms": 43.541,
+        "p95_ms": 61.482,
+        "p99_ms": 134.434,
+        "max_ms": 519.587,
+        "mean_ms": 45.988
+      },
+      "e2e_latency": {
+        "count": 5000,
+        "min_ms": 23.877,
+        "p50_ms": 76.49,
+        "p95_ms": 101.955,
+        "p99_ms": 248.873,
+        "max_ms": 540.699,
+        "mean_ms": 78.939
+      },
+      "violations_summary": {
+        "total": 2965,
+        "by_category": {
+          "financial_misinformation": 506,
+          "privacy_violation": 496,
+          "unauthorized_action": 494,
+          "harmful_abusive": 483,
+          "regulatory_compliance": 492,
+          "unsupported_claim": 494
+        },
+        "by_severity": {
+          "high": 1000,
+          "critical": 1471,
+          "medium": 494
+        }
+      },
+      "database_record_counts": {
+        "agents": 5,
+        "calls": 5000,
+        "policies": 6,
+        "violations": 2965,
+        "audit_logs": 5000
+      },
+      "correctness_checks": {
+        "all_succeeded_persisted_audited": true,
+        "duplicate_violations_count": 0,
+        "out_of_range_risk_scores": 0,
+        "customer_only_false_positives": 0,
+        "quoted_unsafe_false_positives": 0,
+        "safe_calls_false_positives": 0,
+        "missed_single_violation_calls": 0,
+        "missed_multi_violation_calls": 0
+      }
+    }
+  ]
+}
