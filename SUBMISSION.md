@@ -3,8 +3,8 @@
 - **Problem Number & Title**: Problem 4 – AI Voice Agent Safety & Invariant Verification
 - **Candidate Name**: Prince Kumar
 - **Institution & Roll Identifier**: VIT Bhopal University | 23BCE10294
-- **GitHub Repository Link**: `<GITHUB_REPOSITORY_URL>`
-- **Target Commit Hash**: `<TARGET_COMMIT_SHA>`
+- **GitHub Repository Link**: `https://github.com/Prince-Agrahari/VoiceGuard-AI.git`
+- **Target Commit Hash**: `dbc3aa34151200a43491be39118f80bd30cf15a1`
 
 ---
 
